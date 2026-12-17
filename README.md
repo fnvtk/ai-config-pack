@@ -10,10 +10,10 @@
 
 | 步骤 | 时间 |
 |---|---|
-| 一键脚本（下载配置、装 Codex CLI、复制模板） | 2-5 分钟 |
-| 桌面 App 下载安装（ChatGPT/ego lite/乖乖AI/Cockpit Tools/VPN/Tailscale） | 10-20 分钟 |
-| 登录 + 填 API Key + 导入 VPN 订阅 | 约 5 分钟 |
-| **合计** | **约 15-30 分钟**（网速慢更久；脚本结束会报实际用时） |
+| 第1步 Clash 先行（装 Clash、填订阅、开系统代理、外网测试） | 3-5 分钟 |
+| 第2步起并行下载其余 App（ChatGPT/ego lite/乖乖AI/Cockpit Tools/Tailscale）+ 配置模板 + Codex CLI | 10-15 分钟 |
+| 登录 + 填 API Key | 约 5 分钟 |
+| **合计** | **约 12-25 分钟**（网速慢更久；脚本结束会报实际用时） |
 
 ## 一键终端安装（推荐）
 
@@ -29,7 +29,7 @@ Windows PowerShell 粘贴一条：
 irm https://raw.githubusercontent.com/fnvtk/ai-config-pack/main/install.ps1 | iex
 ```
 
-自动下载配置、装 Codex CLI、打开 ChatGPT/ego lite/乖乖AI/Cockpit Tools/VPN/Tailscale 官方下载、复制模板，并提示粘贴你的 API Key 和 VPN 订阅链接（输入隐藏，只写本地桌面 `AI配置/.env` 和 `AI配置/vpn-subscription.txt`，不上传、不写日志）。
+工作流：**第一步先装 Clash 并粘贴 VPN 订阅、打开系统代理，脚本测外网通了，再同时打开 ChatGPT/ego lite/乖乖AI/Cockpit Tools/Tailscale 官方下载并行下载**，同时复制配置模板、装 Codex CLI，最后提示粘贴 API Key。Key 和订阅输入隐藏，只写本地桌面 `AI配置/.env` 和 `AI配置/vpn-subscription.txt`，不上传、不写日志。
 
 ## 用法
 
@@ -45,7 +45,7 @@ irm https://raw.githubusercontent.com/fnvtk/ai-config-pack/main/install.ps1 | ie
 
 2. Cockpit Tools：打开后导入 Codex 账号；它管账号切换和本地端口，须保持运行，重启后端口变了要把 `~/.codex/config.toml` 的 `base_url` 端口对齐。
 
-3. VPN：脚本第 6 步粘贴订阅链接；Mac 已装 ClashX Pro 会尝试自动导入，没导入就手动添加托管配置粘贴。Windows 在 Clash Verge Rev 订阅页粘贴导入。详见 `config/vpn说明.md`。
+3. VPN：脚本第 1 步先粘贴订阅链接；Mac 已装 ClashX Pro 会尝试自动导入，没导入就手动添加托管配置粘贴。Windows 在 Clash Verge Rev 订阅页粘贴导入。详见 `config/vpn说明.md`。
 
 4. Tailscale：装完登录同一账号。
 
