@@ -1,40 +1,86 @@
-# AI 一键配置包（房视通版）
+# AI 一键配置包（房市通版）
 
-新电脑一键装好：ChatGPT（含 Codex）、Codex CLI、ego lite 浏览器、乖乖AI，并复制配置模板。
-**包里没有任何真实 Key/密码/token**，API 登录由你在新电脑自己填。
+新电脑一键装好：ChatGPT（含 Codex）、Codex CLI、ego lite 浏览器、乖乖AI、Cockpit Tools、VPN 客户端（Mac ClashX Pro / Windows Clash Verge Rev）、Tailscale，并复制配置模板。
+
+**包里没有任何真实 Key/密码/token/订阅链接**，Key 和 VPN 订阅在新电脑安装时粘贴输入，只存本机。
+
+本包只放纯文本（约 23KB），不放大安装包；所有 App 走官方下载，装到的是最新版。
+
+## 预计时间
+
+| 步骤 | 时间 |
+|---|---|
+| 一键脚本（下载配置、装 Codex CLI、复制模板） | 2-5 分钟 |
+| 桌面 App 下载安装（ChatGPT/ego lite/乖乖AI/Cockpit Tools/VPN/Tailscale） | 10-20 分钟 |
+| 登录 + 填 API Key + 导入 VPN 订阅 | 约 5 分钟 |
+| **合计** | **约 15-30 分钟**（网速慢更久；脚本结束会报实际用时） |
 
 ## 一键终端安装（推荐）
+
 Mac/Linux 终端粘贴一条：
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/fnvtk/ai-config-pack/main/install.sh | bash
 ```
+
 Windows PowerShell 粘贴一条：
+
 ```powershell
 irm https://raw.githubusercontent.com/fnvtk/ai-config-pack/main/install.ps1 | iex
 ```
-自动下载配置、装 Codex CLI、打开 ChatGPT/ego lite/乖乖AI 官方下载、复制模板，并提示粘贴你的 API Key 写入本地 `.env`（输入隐藏，不上传 GitHub、不写日志）。
+
+自动下载配置、装 Codex CLI、打开 ChatGPT/ego lite/乖乖AI/Cockpit Tools/VPN/Tailscale 官方下载、复制模板，并提示粘贴你的 API Key 和 VPN 订阅链接（输入隐藏，只写本地桌面 `AI配置/.env` 和 `AI配置/vpn-subscription.txt`，不上传、不写日志）。
 
 ## 用法
+
 - Mac：解压后终端运行 `bash install-mac.sh`
+
 - Windows：右键 PowerShell 运行 `powershell -ExecutionPolicy Bypass -File install-windows.ps1`
-- 脚本只做：打开官方下载页/下载官方安装包、复制配置模板到 `~/.codex/` 和桌面 `AI配置/`。不会写入任何凭证。
+
+- 脚本只做：打开官方下载页、复制配置模板到 `~/.codex/` 和桌面 `AI配置/`、把你粘贴的 Key/订阅写到本地。不会把任何凭证上传。
 
 ## 装完自己填
-1. ChatGPT/Codex：打开 ChatGPT 桌面版用账号登录（或 Codex CLI 运行 `codex login`）；用 API 登录的把 Key 填进 `config/.env.example` 改名 `.env` 里的 `OPENAI_API_KEY=` 后面。
-2. 乖乖AI：打开后按 `config/guaguai/五岗人设规则.md` 建 6 个机器人（房市通+五岗），模型 API Key 在设置里自己填。
-3. ego lite：打开浏览器登录常用网站，agent 才能用你的登录态。
+
+1. ChatGPT/Codex：打开 ChatGPT 桌面版用账号登录（或 Codex CLI 运行 `codex login`）；用 API 登录的在脚本第 5 步粘贴 Key，或填进桌面 `AI配置/.env`。
+
+2. Cockpit Tools：打开后导入 Codex 账号；它管账号切换和本地端口，须保持运行，重启后端口变了要把 `~/.codex/config.toml` 的 `base_url` 端口对齐。
+
+3. VPN：脚本第 6 步粘贴订阅链接；Mac 已装 ClashX Pro 会尝试自动导入，没导入就手动添加托管配置粘贴。Windows 在 Clash Verge Rev 订阅页粘贴导入。详见 `config/vpn说明.md`。
+
+4. Tailscale：装完登录同一账号。
+
+5. 乖乖AI：打开后按 `config/guaguai/五岗人设规则.md` 建 6 个机器人（房市通+五岗），模型 API Key 在设置里自己填。
+
+6. ego lite：打开浏览器登录常用网站，agent 才能用你的登录态。
 
 ## 官方下载链接（2026-12-17 核）
-- ChatGPT/Codex 桌面版：https://chatgpt.com/download （Codex 在 ChatGPT 桌面版内）
-- Codex CLI：Mac `curl -fsSL https://chatgpt.com/codex/install.sh | sh`；Windows `irm https://chatgpt.com/codex/install.ps1 | iex`；或 `npm install -g @openai/codex`
-- ego lite：https://lite.ego.app/ （Mac Apple Silicon/Intel、Windows 版在官网选；仓库 github.com/citrolabs/ego-lite）
-- 乖乖AI：https://github.com/fnvtk/guigui-ai-build （最新 release，README 推荐版为准；本机曾有更高版本时不要降级）
+
+见《下载链接清单.md》。要点：Cockpit Tools 只从官方 GitHub `jlcodes99/cockpit-tools` 的 Releases 下（它会接触账号登录信息，别用别人转发的包）；VPN 客户端只从官方仓库下。
+
+## 两边同步（GitHub + 本地 Gitea）
+
+同一份文本同时传 GitHub 和本地 Gitea（gitea.quwanzhi.com）：在本仓库目录跑 `bash sync-both.sh`。
+
+第一次先按脚本提示加 Gitea 远程（账号换成你自己的），之后每次改完跑一条，两边一起推。
 
 ## 文件清单
-- install-mac.sh / install-windows.ps1 一键脚本
+
+- install.sh / install.ps1 在线一键脚本（curl / irm 那条）
+
+- install-mac.sh / install-windows.ps1 本地一键脚本
+
+- sync-both.sh GitHub + Gitea 同时推送
+
 - config/.env.example API 占位符模板
-- config/codex/config.toml Codex 配置模板（Luna 推理低等）
+
+- config/codex/config.toml Codex 配置模板
+
 - config/codex/AGENTS.md Codex 规则模板
+
 - config/guaguai/五岗人设规则.md 乖乖AI 六机器人人设
+
 - config/ego-lite说明.md
+
+- config/vpn说明.md VPN 订阅导入与红线
+
 - 下载链接清单.md
