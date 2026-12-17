@@ -3,6 +3,17 @@
 新电脑一键装好：ChatGPT（含 Codex）、Codex CLI、ego lite 浏览器、乖乖AI，并复制配置模板。
 **包里没有任何真实 Key/密码/token**，API 登录由你在新电脑自己填。
 
+## 一键终端安装（推荐）
+Mac/Linux 终端粘贴一条：
+```bash
+curl -fsSL https://raw.githubusercontent.com/fnvtk/ai-config-pack/main/install.sh | bash
+```
+Windows PowerShell 粘贴一条：
+```powershell
+irm https://raw.githubusercontent.com/fnvtk/ai-config-pack/main/install.ps1 | iex
+```
+自动下载配置、装 Codex CLI、打开 ChatGPT/ego lite/乖乖AI 官方下载、复制模板，并提示粘贴你的 API Key 写入本地 `.env`（输入隐藏，不上传 GitHub、不写日志）。
+
 ## 用法
 - Mac：解压后终端运行 `bash install-mac.sh`
 - Windows：右键 PowerShell 运行 `powershell -ExecutionPolicy Bypass -File install-windows.ps1`
