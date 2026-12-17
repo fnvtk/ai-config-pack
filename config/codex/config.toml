@@ -1,0 +1,3 @@
+# Codex 配置模板：复制到 ~/.codex/config.toml。登录用 ChatGPT 账号或 codex login，Key 不写这里。
+model_reasoning_effort = "low"
+# 需要 API 登录时在 .env 里填 OPENAI_API_KEY，不要把真实 Key 写进本文件上传。
